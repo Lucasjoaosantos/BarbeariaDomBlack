@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Trash2, Plus, Receipt, RotateCcw, AlertTriangle } from 'lucide-react'
 import { SeletorCliente } from '@/components/caixa/SeletorCliente'
+import { ResumoVendasTurno } from '@/components/caixa/ResumoVendasTurno'
 
 interface Cliente {
   id: number
@@ -205,7 +206,7 @@ export default function CaixaPDVPage() {
       .select('id, tipo, valor, motivo, forma_pagamento, profissional, created_at, estornada')
       .eq('caixa_id', caixaId)
       .order('created_at', { ascending: false })
-      .limit(50)
+      .limit(1000)
     setMovimentacoes(data ?? [])
   }
 
@@ -931,7 +932,12 @@ alert('Caixa aberto com sucesso!')
             </button>
           </form>
 
-          {/* SEÇÃO 4: HISTÓRICO COM BOTÃO DE ESTORNO */}
+          {/* SEÇÃO 4: TOTAL VENDIDO (PRODUTOS x SERVIÇOS) */}
+          {caixaAtivo && movimentacoes.length > 0 && (
+            <ResumoVendasTurno movimentacoes={movimentacoes} itensDisponiveis={itensDisponiveis} />
+          )}
+
+          {/* SEÇÃO 5: HISTÓRICO COM BOTÃO DE ESTORNO */}
           {caixaAtivo && movimentacoes.length > 0 && (
             <div className="pt-4 border-t border-zinc-800/60">
               <button
