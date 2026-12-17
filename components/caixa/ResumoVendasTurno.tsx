@@ -65,6 +65,7 @@ function valorTotalDaVenda(mov: MovimentacaoResumo) {
 }
 
 export function ResumoVendasTurno({ movimentacoes, itensDisponiveis = [] }: Props) {
+  const [mostrar, setMostrar] = useState(false) // começa escondido
   const [aberto, setAberto] = useState<TipoItem | null>(null)
 
   const resumo = useMemo(() => {
@@ -129,10 +130,16 @@ export function ResumoVendasTurno({ movimentacoes, itensDisponiveis = [] }: Prop
 
   return (
     <div className="pt-4 border-t border-zinc-800/60 space-y-1.5">
-      <p className="text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">
-        Total vendido no turno
-      </p>
+      <button
+        type="button"
+        onClick={() => setMostrar(!mostrar)}
+        className="w-full flex items-center justify-between text-[10px] font-bold tracking-widest uppercase text-zinc-500 hover:text-zinc-300 transition-colors mb-2"
+      >
+        <span>Total vendido no turno</span>
+        <span>{mostrar ? '▲ Ocultar' : '▼ Ver'}</span>
+      </button>
 
+      {mostrar && <>
       {linhas.map(({ tipo, titulo, Icone, cor }) => {
         const dados = resumo[tipo]
         const estaAberto = aberto === tipo
@@ -176,6 +183,7 @@ export function ResumoVendasTurno({ movimentacoes, itensDisponiveis = [] }: Prop
         <span>Total geral</span>
         <span className="text-xs text-white tabular-nums">{fmt(resumo.produto.total + resumo.servico.total)}</span>
       </div>
+      </>}
     </div>
   )
 }
